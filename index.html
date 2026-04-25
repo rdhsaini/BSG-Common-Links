@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BSG Important Links</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card-bg: #1a1d27;
+      --card-hover: #222638;
+      --border: #2a2d3e;
+      --accent: #f5c400;
+      --accent-glow: rgba(245, 196, 0, 0.15);
+      --accent-dim: rgba(245, 196, 0, 0.6);
+      --text: #e8eaf0;
+      --text-muted: #6b7080;
+      --search-bg: #13151f;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Rajdhani', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 20px 60px;
+      background-image:
+        radial-gradient(ellipse 80% 40% at 50% -10%, rgba(245, 196, 0, 0.06) 0%, transparent 70%),
+        repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px),
+        repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.015) 40px);
+    }
+
+    /* HEADER */
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+      animation: fadeDown 0.6s ease both;
+    }
+
+    header h1 {
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    header h1 span.rocket { font-size: 2rem; }
+    header h1 em {
+      font-style: normal;
+      color: var(--accent);
+    }
+
+    /* SEARCH */
+    .search-wrap {
+      margin-bottom: 36px;
+      width: 100%;
+      max-width: 340px;
+      animation: fadeDown 0.6s 0.1s ease both;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--search-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.8rem;
+      padding: 10px 16px 10px 40px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-wrap input::placeholder { color: var(--text-muted); }
+    .search-wrap input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-wrap::before {
+      content: "⌕";
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 1rem;
+      pointer-events: none;
+    }
+
+    /* GRID */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 860px;
+    }
+
+    @media (max-width: 700px) {
+      .grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* CARD */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      color: var(--text);
+      transition: background 0.18s, border-color 0.18s, transform 0.18s, box-shadow 0.18s;
+      animation: fadeUp 0.5s ease both;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--accent-glow), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s;
+      border-radius: 12px;
+    }
+
+    .card:hover {
+      background: var(--card-hover);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 24px rgba(245, 196, 0, 0.1), 0 2px 8px rgba(0,0,0,0.4);
+    }
+
+    .card:hover::after { opacity: 1; }
+
+    .card.hidden { display: none; }
+
+    .icon {
+      font-size: 1.6rem;
+      color: var(--accent);
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(245,196,0,0.3));
+      position: relative;
+      z-index: 1;
+    }
+
+    .label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+      line-height: 1.3;
+      color: var(--text);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* STAGGER */
+    .card:nth-child(1)  { animation-delay: 0.05s; }
+    .card:nth-child(2)  { animation-delay: 0.10s; }
+    .card:nth-child(3)  { animation-delay: 0.15s; }
+    .card:nth-child(4)  { animation-delay: 0.20s; }
+    .card:nth-child(5)  { animation-delay: 0.25s; }
+    .card:nth-child(6)  { animation-delay: 0.30s; }
+    .card:nth-child(7)  { animation-delay: 0.35s; }
+    .card:nth-child(8)  { animation-delay: 0.40s; }
+    .card:nth-child(9)  { animation-delay: 0.45s; }
+    .card:nth-child(10) { animation-delay: 0.50s; }
+    .card:nth-child(11) { animation-delay: 0.55s; }
+    .card:nth-child(12) { animation-delay: 0.60s; }
+    .card:nth-child(13) { animation-delay: 0.65s; }
+    .card:nth-child(14) { animation-delay: 0.70s; }
+    .card:nth-child(15) { animation-delay: 0.75s; }
+    .card:nth-child(16) { animation-delay: 0.80s; }
+    .card:nth-child(17) { animation-delay: 0.85s; }
+    .card:nth-child(18) { animation-delay: 0.90s; }
+    .card:nth-child(19) { animation-delay: 0.95s; }
+    .card:nth-child(20) { animation-delay: 1.00s; }
+    .card:nth-child(21) { animation-delay: 1.05s; }
+    .card:nth-child(22) { animation-delay: 1.10s; }
+
+    /* NO RESULTS */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--text-muted);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.85rem;
+      padding: 40px 0;
+      display: none;
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 48px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    footer span.dot { color: var(--accent); }
+
+    /* ANIMATIONS */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1><span class="rocket">🚀</span> BSG <em>Important</em> Links</h1>
+  </header>
+
+  <div class="search-wrap">
+    <input type="text" id="search" placeholder="Search links..." autocomplete="off" />
+  </div>
+
+  <div class="grid" id="grid">
+
+    <a class="card" href="#" data-label="BSG Sharepoint Site">
+      <span class="icon">🐛</span>
+      <span class="label">BSG Sharepoint Site</span>
+    </a>
+
+    <a class="card" href="#" data-label="Top Issues">
+      <span class="icon">🐛</span>
+      <span class="label">Top Issues</span>
+    </a>
+
+    <a class="card" href="#" data-label="BSG Onenote">
+      <span class="icon">📖</span>
+      <span class="label">BSG Onenote</span>
+    </a>
+
+    <a class="card" href="#" data-label="BSG Task List">
+      <span class="icon">📋</span>
+      <span class="label">BSG Task List</span>
+    </a>
+
+    <a class="card" href="#" data-label="ITSR's">
+      <span class="icon">🎫</span>
+      <span class="label">ITSR's</span>
+    </a>
+
+    <a class="card" href="#" data-label="WARM Slides">
+      <span class="icon">📊</span>
+      <span class="label">WARM Slides</span>
+    </a>
+
+    <a class="card" href="#" data-label="Defects List">
+      <span class="icon">❌</span>
+      <span class="label">Defects List</span>
+    </a>
+
+    <a class="card" href="#" data-label="Known Error DB">
+      <span class="icon">🗄️</span>
+      <span class="label">Known Error DB</span>
+    </a>
+
+    <a class="card" href="#" data-label="Upcoming Roster">
+      <span class="icon">📅</span>
+      <span class="label">Upcoming Roster</span>
+    </a>
+
+    <a class="card" href="#" data-label="Disruptions List (By Snehana)">
+      <span class="icon">⚠️</span>
+      <span class="label">Disruptions List<br/>(By Snehana)</span>
+    </a>
+
+    <a class="card" href="#" data-label="FZ Meeting Points (By Supra)">
+      <span class="icon">🤝</span>
+      <span class="label">FZ Meeting Points<br/>(By Supra)</span>
+    </a>
+
+    <a class="card" href="#" data-label="Pak Stations Points (By Zeeshan)">
+      <span class="icon">🤝</span>
+      <span class="label">Pak Stations Points<br/>(By Zeeshan)</span>
+    </a>
+
+    <a class="card" href="#" data-label="Outages (By Snehana)">
+      <span class="icon">🤝</span>
+      <span class="label">Outages<br/>(By Snehana)</span>
+    </a>
+
+    <a class="card" href="#" data-label="CR Form">
+      <span class="icon">📅</span>
+      <span class="label">CR Form</span>
+    </a>
+
+    <a class="card" href="#" data-label="CAF Form">
+      <span class="icon">📅</span>
+      <span class="label">CAF Form</span>
+    </a>
+
+    <a class="card" href="#" data-label="BCP's Repository">
+      <span class="icon">📅</span>
+      <span class="label">BCP's Repository</span>
+    </a>
+
+    <a class="card" href="#" data-label="HO Sheet">
+      <span class="icon">📅</span>
+      <span class="label">HO Sheet</span>
+    </a>
+
+    <a class="card" href="#" data-label="Online Outage (by Supra)">
+      <span class="icon">📅</span>
+      <span class="label">Online Outage<br/>(by Supra)</span>
+    </a>
+
+    <a class="card" href="#" data-label="CAF Form Repository">
+      <span class="icon">📅</span>
+      <span class="label">CAF Form Repository</span>
+    </a>
+
+    <a class="card" href="#" data-label="OneCargo Config Detailing">
+      <span class="icon">📚</span>
+      <span class="label">OneCargo Config Detailing</span>
+    </a>
+
+    <a class="card" href="#" data-label="Onecargo Documents">
+      <span class="icon">📚</span>
+      <span class="label">Onecargo Documents</span>
+    </a>
+
+    <a class="card" href="#" data-label="PDR Dashboard">
+      <span class="icon">📚</span>
+      <span class="label">PDR Dashboard</span>
+    </a>
+
+    <a class="card" href="#" data-label="Asset Repository">
+      <span class="icon">📚</span>
+      <span class="label">Asset Repository</span>
+    </a>
+
+    <a class="card" href="#" data-label="Process Charts">
+      <span class="icon">📚</span>
+      <span class="label">Process Charts</span>
+    </a>
+
+    <a class="card" href="#" data-label="Configuration Log">
+      <span class="icon">📚</span>
+      <span class="label">Configuration Log</span>
+    </a>
+
+    <a class="card" href="#" data-label="Shift Update Numbers">
+      <span class="icon">📚</span>
+      <span class="label">Shift Update Numbers</span>
+    </a>
+
+    <div class="no-results" id="no-results">No links found.</div>
+  </div>
+
+  <footer>
+    <span class="dot">✦</span> Created by Supra &nbsp;|&nbsp; Last Updated: 07 Jan 2026
+  </footer>
+
+  <script>
+    const search = document.getElementById('search');
+    const cards  = document.querySelectorAll('.card');
+    const noRes  = document.getElementById('no-results');
+
+    search.addEventListener('input', () => {
+      const q = search.value.toLowerCase().trim();
+      let visible = 0;
+      cards.forEach(c => {
+        const label = c.dataset.label.toLowerCase();
+        const show  = !q || label.includes(q);
+        c.classList.toggle('hidden', !show);
+        if (show) visible++;
+      });
+      noRes.style.display = visible === 0 ? 'block' : 'none';
+    });
+  </script>
+
+</body>
+</html>
